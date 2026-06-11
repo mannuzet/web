@@ -9,7 +9,7 @@ async function render() {
     tabela.innerHTML = dados.map(m => `
         <tr>
             <td>${m.id}</td>
-            <td>${m.nome}</td>
+            <td>${m.Nome}</td>
             <td>
                 <button class="btn btn-sm btn-info text-white" onclick="prepararEdicao(${m.id}, '${m.Nome}')">Editar</button>
                 <button class="btn btn-sm btn-danger" onclick="deletar(${m.id})">Excluir</button>
@@ -27,7 +27,7 @@ window.prepararEdicao = (id, nome) => {
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const id = document.querySelector('#idField').value;
-    const dados = { nome: document.querySelector('#nomeField').value };
+    const dados = { Nome: document.querySelector('#nomeField').value };
 
     id ? await marcaService.atualizar(id, dados) : await marcaService.cadastrar(dados);
     modalBS.hide(); 
